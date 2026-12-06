@@ -1,0 +1,171 @@
+/* Adaptação para tablet e celular. */
+
+@media (max-width: 1100px) {
+  :root {
+    --sidebar-w: 330px;
+    --detail-w: 310px;
+  }
+}
+
+@media (max-width: 820px) {
+  :root {
+    --header-h: 56px;
+  }
+
+  .brand__text p {
+    display: none;
+  }
+
+  .btn__label {
+    font-size: 13px;
+  }
+
+  /* No celular a barra lateral vira uma tela cheia ("Lista e filtros") */
+  .app-body {
+    position: relative;
+  }
+
+  .sidebar {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    z-index: 1500;
+    border-right: 0;
+    overflow-y: auto;
+    display: none;
+  }
+
+  body.show-list .sidebar {
+    display: flex;
+  }
+
+  /* A lista rola junto com a página, não em área separada */
+  .list {
+    flex: none;
+    overflow: visible;
+    padding-bottom: 76px;
+  }
+
+  .map-area {
+    width: 100%;
+  }
+
+  .legend {
+    bottom: 72px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .heat-legend {
+    bottom: 72px;
+    width: 170px;
+  }
+
+  .detail-open .heat-legend {
+    right: 12px;
+  }
+
+  /* Detalhes viram uma folha que sobe de baixo */
+  .detail-panel {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    max-height: 78%;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-bottom: 0;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    gap: 8px;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-nav button {
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-weight: 700;
+  }
+
+  .mobile-nav button.is-active {
+    background: var(--chip-active-bg);
+    color: var(--chip-active-text);
+    border-color: var(--chip-active-bg);
+  }
+
+  #toast-root {
+    bottom: 84px;
+  }
+
+  /* Modais ocupam a tela inteira */
+  .modal-backdrop {
+    padding: 0;
+    align-items: end;
+  }
+
+  .modal,
+  .modal--sm {
+    width: 100%;
+    max-height: 96dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .modal--lightbox {
+    max-height: none;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid--city {
+    grid-template-columns: 1fr 80px;
+  }
+
+  .form-map {
+    height: 210px;
+  }
+
+  .modal__foot .btn {
+    flex: 1;
+  }
+
+  /* Campos com 16px evitam o zoom automático do iOS */
+  .input,
+  .select,
+  .textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .btn__label {
+    display: none;
+  }
+
+  .btn--primary {
+    padding: 9px 14px;
+  }
+
+  .app-header {
+    padding: 0 12px;
+  }
+
+  .stat strong {
+    font-size: 19px;
+  }
+}

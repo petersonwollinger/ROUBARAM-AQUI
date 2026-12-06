@@ -1,0 +1,17 @@
+# Postgres local para desenvolvimento:  docker compose up -d
+# Use no .env:  DATABASE_URL=postgres://postgres:postgres@localhost:5432/roubaro_aqui
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: roubaro_aqui
+    ports:
+      - '5432:5432'
+    volumes:
+      - roubaro_pgdata:/var/lib/postgresql/data
+
+volumes:
+  roubaro_pgdata:

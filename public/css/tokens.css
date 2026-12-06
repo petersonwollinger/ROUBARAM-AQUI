@@ -1,0 +1,59 @@
+/* Variáveis de design: cores, raios e sombras dos dois temas. */
+
+:root {
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+
+  --header-h: 60px;
+  --sidebar-w: 384px;
+  --detail-w: 340px;
+
+  /* Cores semânticas (iguais nos dois temas) */
+  --roubo: #f43f5e;
+  --assalto: #f97316;
+  --furto: #eab308;
+  --ok: #34d399;
+  --accent: #ff3b5c;
+  --accent-contrast: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0f1f;
+  --panel: #0e1528;
+  --surface: #131b31;
+  --surface-2: #19223b;
+  --border: #1f2b47;
+  --text: #e8ecf6;
+  --muted: #8f9bb8;
+  --input-bg: #0b1122;
+  --chip-active-bg: #f1f5ff;
+  --chip-active-text: #0a0f1f;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --overlay: rgba(3, 6, 15, 0.72);
+  --ok-bg: rgba(52, 211, 153, 0.14);
+  --danger-bg: rgba(244, 63, 94, 0.14);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f5fa;
+  --panel: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f1f4fa;
+  --border: #dfe4ef;
+  --text: #0f172a;
+  --muted: #5b6784;
+  --input-bg: #ffffff;
+  --chip-active-bg: #0b1226;
+  --chip-active-text: #ffffff;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  --overlay: rgba(15, 23, 42, 0.45);
+  --ok-bg: rgba(16, 185, 129, 0.14);
+  --danger-bg: rgba(244, 63, 94, 0.1);
+  --ok: #059669;
+}
