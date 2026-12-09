@@ -1,0 +1,1 @@
+app web (PWA) com React + Vite + TypeScript, Leaflet/OpenStreetMap

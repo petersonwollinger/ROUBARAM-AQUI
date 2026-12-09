@@ -1,0 +1,10 @@
+# 1. extrair o zip
+roubaro-aqui.zip
+
+# 2. entrar na pasta e instalar (Node.js 20+)
+cd .\roubaro-aqui
+npm.cmd ci
+
+# 3. build + rodar
+npm.cmd run build
+npm.cmd start
