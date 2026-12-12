@@ -90,9 +90,8 @@ async function start() {
     console.error('     Verifique DATABASE_URL no arquivo .env e se o Postgres está rodando.\n');
     process.exit(1);
   }
-  app.listen(config.port, () => {
-    console.log(`[server] Roubaro Aqui rodando em http://localhost:${config.port}`);
-  });
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log('Servidor rodando na porta ' + PORT));
 }
 
 start();
