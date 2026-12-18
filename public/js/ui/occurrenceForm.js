@@ -211,7 +211,10 @@ export function openOccurrenceForm({ view, theme, onCreated }) {
   // ---------- Mini-mapa (depois de o modal estar no DOM) ----------
   const tiles = TILES[theme] || TILES.dark;
   formMap = L.map(mapBox, { zoomControl: true }).setView(view.center, Math.max(view.zoom, 5));
-  L.tileLayer(tiles.url, tiles.options).addTo(formMap);
+  L.tileLayer(tiles.url, {
+    ...tiles.options,
+    referrerPolicy: 'strict-origin-when-cross-origin'
+  }).addTo(formMap);
   setTimeout(() => formMap.invalidateSize(), 80);
 
   let pin = null;

@@ -19,7 +19,10 @@ export function createMapView(containerId, { onSelect, onOpenDetails, onPopupClo
   function setTheme(theme) {
     if (tileLayer) map.removeLayer(tileLayer);
     const tiles = TILES[theme] || TILES.dark;
-    tileLayer = L.tileLayer(tiles.url, tiles.options).addTo(map);
+    tileLayer = L.tileLayer(tiles.url, {
+      ...tiles.options,
+      referrerPolicy: 'strict-origin-when-cross-origin'
+    }).addTo(map);
     tileLayer.bringToBack();
   }
 
